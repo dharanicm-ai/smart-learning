@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    image: smart-learning
+    ports:
+      - "3000:3000"
+    volumes:
+      - learning-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  learning-data:
