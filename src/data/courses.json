@@ -1,0 +1,13 @@
+[
+  { "id": "python-basics", "title": "Python Basics", "skill": "Python", "hours": 10 },
+  { "id": "sql-essentials", "title": "SQL Essentials", "skill": "SQL", "hours": 8 },
+  { "id": "statistics-intro", "title": "Introduction to Statistics", "skill": "Statistics", "hours": 12 },
+  { "id": "power-bi-dashboards", "title": "Power BI Dashboards", "skill": "Power BI", "hours": 6 },
+  { "id": "html-foundations", "title": "HTML Foundations", "skill": "HTML", "hours": 4 },
+  { "id": "css-layouts", "title": "CSS Layouts", "skill": "CSS", "hours": 6 },
+  { "id": "javascript-basics", "title": "JavaScript Basics", "skill": "JavaScript", "hours": 12 },
+  { "id": "git-github", "title": "Git and GitHub", "skill": "Git", "hours": 3 },
+  { "id": "linux-command-line", "title": "Linux Command Line", "skill": "Linux", "hours": 6 },
+  { "id": "docker-fundamentals", "title": "Docker Fundamentals", "skill": "Docker", "hours": 8 },
+  { "id": "github-actions-cicd", "title": "CI/CD with GitHub Actions", "skill": "CI/CD", "hours": 5 }
+]

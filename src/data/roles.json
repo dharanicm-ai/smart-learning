@@ -1,0 +1,5 @@
+[
+  { "id": "data-analyst", "name": "Data Analyst", "skills": ["Python", "SQL", "Statistics", "Power BI"] },
+  { "id": "web-developer", "name": "Web Developer", "skills": ["HTML", "CSS", "JavaScript", "Git"] },
+  { "id": "devops-engineer", "name": "DevOps Engineer", "skills": ["Linux", "Git", "Docker", "CI/CD"] }
+]
