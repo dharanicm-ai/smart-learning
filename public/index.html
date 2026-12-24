@@ -17,7 +17,37 @@
   <div class="container">
     <h1>Learner Profile</h1>
     <p id="message" role="status"></p>
-    <main></main>
+    <main>
+      <section class="card">
+        <h2 id="form-title">Add a learner</h2>
+        <form id="learner-form">
+          <label>Name
+            <input name="name" required maxlength="100" autocomplete="off">
+          </label>
+          <label>Current skills (separate with commas)
+            <input name="skills" placeholder="Python, SQL" autocomplete="off">
+          </label>
+          <label>Target role
+            <select name="targetRoleId" required></select>
+          </label>
+          <button type="submit" id="save-button">Add learner</button>
+          <button type="button" id="cancel-button" class="secondary" style="display: none">Cancel</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Learners</h2>
+        <p id="empty" hidden>No learners yet. Add the first one above.</p>
+        <div class="table-wrap" id="learner-table" hidden>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Skills</th><th>Target role</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="learner-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
   </div>
   <script src="js/common.js"></script>
   <script src="js/profile.js"></script>
