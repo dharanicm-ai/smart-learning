@@ -109,11 +109,12 @@ async function loadLearner(learnerId) {
       api(`/api/learners/${encodeURIComponent(learnerId)}/report`),
       api(`/api/learners/${encodeURIComponent(learnerId)}/progress`),
     ]);
+    if (learnerId !== currentLearnerId) return; // a newer choice replaced this one
     progressRecords = records;
     renderReport(report);
     syncFormForCourse();
   } catch (error) {
-    showMessage(error.message, true);
+    if (learnerId === currentLearnerId) showMessage(error.message, true);
   }
 }
 
@@ -188,7 +189,10 @@ async function initialize() {
     showMessage(`Could not load the learner list: ${learnerListError.message}.${suffix}`, true);
   }
 
-  learnerSelect.addEventListener('change', () => loadLearner(learnerSelect.value));
+  learnerSelect.addEventListener('change', () => {
+    showMessage('');
+    loadLearner(learnerSelect.value);
+  });
   courseSelect.addEventListener('change', syncFormForCourse);
   statusSelect.addEventListener('change', syncScoreField);
   progressForm.addEventListener('submit', async (event) => {
