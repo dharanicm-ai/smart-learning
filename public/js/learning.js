@@ -6,7 +6,10 @@ const select = document.createElement('select');
 learnerSelect.append(select);
 main.append(learnerSelect);
 
+let latestRequest = 0;
+
 async function renderGap(learnerId) {
+  const request = ++latestRequest;
   main.querySelectorAll('[data-gap]').forEach((element) => element.remove());
 
   if (!learnerId) {
@@ -16,6 +19,7 @@ async function renderGap(learnerId) {
 
   try {
     const gap = await api(`/api/learners/${encodeURIComponent(learnerId)}/gap`);
+    if (request !== latestRequest) return; // a newer choice replaced this one
     const roleCard = document.createElement('section');
     roleCard.className = 'card';
     roleCard.dataset.gap = 'true';
@@ -90,7 +94,7 @@ async function renderGap(learnerId) {
     if (!gap.missingSkills.length) showMessage('Great! This learner has no missing skills.');
     else showMessage('');
   } catch (error) {
-    showMessage(error.message, true);
+    if (request === latestRequest) showMessage(error.message, true);
   }
 }
 
